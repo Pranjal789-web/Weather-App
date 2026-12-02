@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243a">
+  <title>SkyCast — Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home"><span class="brand-mark">☀</span> SkyCast</a>
+      <span class="live-label"><span></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">WEATHER RIGHT NOW</p>
+      <h1>Forecast at a glance.</h1>
+      <p class="subheading">A little clarity for whatever the day brings.</p>
+      <form id="searchForm" class="search-bar">
+        <span aria-hidden="true">⌕</span>
+        <input id="cityInput" type="search" placeholder="Search a city, e.g. Lucknow" aria-label="City name" required>
+        <button type="submit">Search</button>
+      </form>
+      <button id="locationBtn" class="location-button" type="button">◎ Use my location</button>
+    </section>
+
+    <p id="message" class="message" role="status">Loading weather…</p>
+
+    <section id="weatherPanel" class="weather-panel" hidden>
+      <div class="current-card">
+        <div class="current-top">
+          <div>
+            <p class="eyebrow">CURRENT CONDITIONS</p>
+            <h2 id="cityName">—</h2>
+            <p id="dateText" class="muted">—</p>
+          </div>
+          <div id="weatherIcon" class="weather-icon" aria-hidden="true">☀️</div>
+        </div>
+        <div class="temperature-row">
+          <div><span id="temperature" class="temperature">--</span><span class="degree">°C</span></div>
+          <div class="condition-block">
+            <strong id="condition">—</strong>
+            <span>Feels like <b id="feelsLike">--</b>°C</span>
+          </div>
+        </div>
+        <div class="weather-stats">
+          <div><span>💧</span><small>Humidity</small><strong id="humidity">--%</strong></div>
+          <div><span>🌬️</span><small>Wind</small><strong id="wind">-- km/h</strong></div>
+          <div><span>🌡️</span><small>Pressure</small><strong id="pressure">-- hPa</strong></div>
+        </div>
+      </div>
+
+      <section class="forecast-section">
+        <div class="section-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>5-day forecast</h2></div><span class="muted">Daily outlook</span></div>
+        <div id="forecast" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <footer>Weather data provided by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
